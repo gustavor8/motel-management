@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: motel-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: motel
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: motel
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d motel"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: motel-backend
+    restart: always
+    ports:
+      - "8888:8888"
+    environment:
+      SERVER_PORT: "8888"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/motel
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: motel
+      SPRING_FLYWAY_ENABLED: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+    driver: local
