@@ -3,16 +3,16 @@ package management.motel.controller;
 import management.motel.dto.response.DashboardResponse;
 import management.motel.dto.response.OccupancyMetricsResponse;
 import management.motel.dto.response.PeriodFinancialResponse;
-import management.motel.security.CustomUserDetailsService;
-import management.motel.security.JwtTokenProvider;
 import management.motel.service.dashboard.DashboardService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -23,21 +23,21 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(controllers = DashboardController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@ExtendWith(MockitoExtension.class)
 class DashboardControllerTest {
 
-    @Autowired
     private MockMvc mockMvc;
 
-    @MockitoBean
+    @Mock
     private DashboardService dashboardService;
 
-    @MockitoBean
-    private JwtTokenProvider jwtTokenProvider;
+    @InjectMocks
+    private DashboardController dashboardController;
 
-    @MockitoBean
-    private CustomUserDetailsService customUserDetailsService;
+    @BeforeEach
+    void setUp() {
+        mockMvc = MockMvcBuilders.standaloneSetup(dashboardController).build();
+    }
 
     @Test
     @DisplayName("GET /api/dashboard should return full dashboard response with date filters")

@@ -493,9 +493,10 @@ O sistema conta com um manipulador global de exceções (`GlobalExceptionHandler
 
 | Método | Endpoint | Descrição | Permissão | Body / Parâmetros | Status Sucesso |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/dashboard` | Retorna a visão completa em tempo real: ocupação, faturamento do turno ativo e alertas de estoque. | Autenticado | Nenhum | `200 OK` |
+| `GET` | `/api/dashboard` | Retorna a visão completa em tempo real (ocupação, faturamento do turno ativo, alertas de estoque) e indicadores financeiros por período. Suporta filtros por data inicial e final. | Autenticado | `DashboardFilterRequest` (Query: `startDate`, `endDate`, `initialDate`, `finalDate`) | `200 OK` |
 | `GET` | `/api/dashboard/occupancy` | Retorna percentual e contagem de suítes por status (`OCCUPIED`, `AVAILABLE`, `CLEANING`, `MAINTENANCE`). | Autenticado | Nenhum | `200 OK` |
 | `GET` | `/api/dashboard/financials` | Retorna o faturamento acumulado no turno ativo separando receitas de estadias vs consumo. | Autenticado | Nenhum | `200 OK` |
+| `GET` | `/api/dashboard/period-financials` | Retorna indicadores financeiros consolidados (faturamento total, estadias, consumo, ticket médio, distribuição por modalidade `HOURLY`/`OVERNIGHT` e evolução diária) filtrados por intervalo de datas. | Autenticado | `DashboardFilterRequest` (Query: `startDate`/`initialDate`, `endDate`/`finalDate`) | `200 OK` |
 
 ---
 
