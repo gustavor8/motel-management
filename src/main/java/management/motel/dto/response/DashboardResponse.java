@@ -19,6 +19,9 @@ public class DashboardResponse {
     @Schema(description = "Financial summary for active shift")
     private ActiveShiftFinancialResponse activeShiftFinancials;
 
+    @Schema(description = "Financial summary for the filtered date range (or default current period)")
+    private PeriodFinancialResponse periodFinancials;
+
     @Schema(description = "Count of products requiring inventory replenishment", example = "3")
     private Long lowStockAlertsCount;
 }
